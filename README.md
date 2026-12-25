@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/aijacob/sneakyedit/actions/workflows/ci.yml"><img src="https://github.com/aijacob/sneakyedit/actions/workflows/ci.yml/badge.svg?branch=main" alt="Test status"></a>
+  <a href="https://www.npmjs.com/package/sneakyedit"><img src="https://img.shields.io/npm/v/sneakyedit?color=2b2f83" alt="npm version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2b2f83" alt="MIT licence"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/runtime_dependencies-0-2b2f83" alt="No runtime dependencies"></a>
   <a href="https://github.com/aijacob/sneakyedit/stargazers"><img src="https://img.shields.io/github/stars/aijacob/sneakyedit?color=2b2f83" alt="GitHub stars"></a>
@@ -32,7 +33,7 @@ You send a contract. It comes back with three polite tracked changes and a note 
 **In a terminal**, with Node 20.12 or newer:
 
 ```bash
-npx github:aijacob/sneakyedit sent.docx returned.docx
+npx sneakyedit sent.docx returned.docx
 ```
 
 ```text
@@ -78,6 +79,8 @@ Five things are different on the pink copy. [Play it](https://aijacob.github.io/
 
 ## Compare contracts from the command line
 
+Install it with `npm install -g sneakyedit`, or put `npx` in front of each command.
+
 ```bash
 sneakyedit sent.docx returned.pdf              # the full list
 sneakyedit sent.docx returned.docx --reply     # and a message to send back
@@ -98,7 +101,7 @@ It exits with 0 when nothing reaches that level, 1 when something does, and 2 wh
 <summary>Use it from JavaScript</summary>
 
 ```bash
-npm install github:aijacob/sneakyedit
+npm install sneakyedit
 ```
 
 ```js
