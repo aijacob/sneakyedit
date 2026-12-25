@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { compare } from '../src/index.js';
 import { docx, sample } from './helpers.js';
+import { parseXml, serialize } from '../src/xml.js';
 
 const rand = (seed) => () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
 test('damaged files give an error or a result, never a hang', () => {
@@ -30,4 +31,18 @@ test('styles that point at each other do not loop', async () => {
   const styles = '<w:styles W_NS><w:style w:type="paragraph" w:styleId="A"><w:basedOn w:val="B"/></w:style><w:style w:type="paragraph" w:styleId="B"><w:basedOn w:val="A"/></w:style></w:styles>';
   const p = '<w:p><w:pPr><w:pStyle w:val="A"/></w:pPr><w:r><w:t>one two</w:t></w:r></w:p>';
   assert.equal(compare(await docx([p], { extra: { styles } }), 'one two').headline, 'Nothing changed.');
+});
+test('a small file that is broken at the end cannot keep it busy', () => {
+  // unclosed tags and comments after the last ">" used to take hours
+  for (const junk of ['<', '<!--', '<a ', '<a b="', '<![CDATA[', '<?x ', '</a ']) {
+    const src = `<a><b c="1">Total 5</b></a>${junk.repeat(Math.ceil(300_000 / junk.length))}`, t = Date.now(), root = parseXml(src);
+    assert.ok(Date.now() - t < 10_000, junk);
+    assert.equal(root.children[0].children[0].children[0].text, 'Total 5');
+    assert.equal(serialize(root), src, junk);
+  }
+});
+test('one endless word or number is compared quickly', async () => {
+  const t = Date.now();
+  compare(await docx(['Total 5']), await docx([`Total 5 ${'1.1'.repeat(60_000)}`]));
+  assert.ok(Date.now() - t < 10_000);
 });
