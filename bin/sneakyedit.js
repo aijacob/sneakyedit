@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { basename, dirname, relative, resolve } from 'node:path';
+import { basename, dirname, resolve } from 'node:path';
 import { compare, reply, EXTENSIONS } from '../src/index.js';
 import { toMarkdown } from '../src/report.js';
 
@@ -46,7 +46,8 @@ const load = (f) => {
 const fromGit = (f, ref) => {
   if (ref.startsWith('-')) quit('that is not a commit');
   const git = (...a) => execFileSync('git', a, { cwd: dirname(resolve(f)), maxBuffer: 1 << 29, stdio: ['ignore', 'pipe', 'ignore'] });
-  try { const top = git('rev-parse', '--show-toplevel').toString().trim(); return new Uint8Array(git('show', `${ref}:${relative(top, resolve(f)).replace(/\\/g, '/')}`)); } catch { return quit(`${f} was not found in ${ref}`); }
+  // ./ lets git work out the folder itself, which also holds for shortcuts and short Windows names
+  try { return new Uint8Array(git('show', `${ref}:./${basename(f)}`)); } catch { return quit(`${f} was not found in ${ref}`); }
 };
 
 const [one, two] = opt.since ? [files[0], files[0]] : files;

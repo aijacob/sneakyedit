@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, mkdirSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,5 +32,10 @@ test('--since compares with git', () => {
   g('init', '-q'); writeFileSync(f, '# Terms\n\nRefunds take 7 days.\n'); g('add', 'terms.md'); g('commit', '-qm', 'one'); writeFileSync(f, '# Terms\n\nRefunds take 30 days.\n');
   const r = go('--since', 'HEAD', f);
   assert.equal(r.status, 1); assert.match(r.stdout, /7 days to 30 days/);
+  // Through a link to a subfolder, where the path git knows is not the path that was typed
+  const real = join(dir, 'sub'), link = join(mkdtempSync(join(tmpdir(), 'sneaky-link-')), 'short');
+  mkdirSync(real); writeFileSync(join(real, 'nda.md'), 'Keep it secret for 2 years.\n'); g('add', 'sub'); g('commit', '-qm', 'two'); writeFileSync(join(real, 'nda.md'), 'Keep it secret for 5 years.\n');
+  symlinkSync(real, link, 'junction');
+  assert.match(go('--since', 'HEAD', join(link, 'nda.md')).stdout, /2 years to 5 years/);
   assert.equal(go('--since', 'nope', f).status, 2); assert.equal(go('--since', '--output=x', f).status, 2);
 });
