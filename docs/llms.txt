@@ -1,0 +1,36 @@
+# sneakyedit
+
+> A free, open source tool that compares two versions of a contract and finds the changes nobody marked. It reads Word, PDF, OpenDocument, text and Markdown files, tells tracked edits from untracked ones, and explains each edit in plain words. Files stay on the user's device.
+
+- [Web app](https://aijacob.github.io/sneakyedit/): add two files and read the list. Works offline.
+- [Source code and documentation](https://github.com/aijacob/sneakyedit): command line, JavaScript library and agent skill. MIT licence.
+
+## Questions
+
+### How do I compare two versions of a contract for free?
+
+Open this page, add the version you sent and the version that came back, and read the list. It works with Word, PDF, OpenDocument, text and Markdown files. There is no account and no limit on how many you compare.
+
+### How can I tell if someone changed a contract without tracking it?
+
+Compare the returned file with the one you sent, not with its own tracked changes. sneakyedit does that word by word, then labels each edit as marked or not marked. This works when the returned file is a Word or OpenDocument file.
+
+### Can I compare a Word document with a PDF?
+
+Yes. You can mix formats, so the Word file you sent can be compared with the PDF that came back. A PDF can’t show which edits were tracked, so you see all of them. A scanned PDF needs text recognition first.
+
+### Is it safe for confidential contracts?
+
+Your files are read inside your browser and never uploaded. The page’s own security rules block every network request, and you can save it and use it with your internet off.
+
+### How is this different from Compare in Microsoft Word?
+
+Word’s Compare accepts any tracked changes first, then shows all the differences together. sneakyedit keeps them apart, so you can see which edits the other side didn’t mark. It also says in plain words what an edit does.
+
+### Does it use AI?
+
+No. It compares the words and explains the common edits with fixed rules, so the same two files always give the same answer.
+
+### What can I compare besides contracts?
+
+Anything made of text: leases, NDAs, job offers, quotes, terms of service, privacy policies and statements of work.

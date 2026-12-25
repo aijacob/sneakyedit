@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--CSP-->
+<title>Compare two contracts free, find unmarked changes | sneakyedit</title>
+<meta name="description" content="Compare two versions of a contract in Word or PDF. See every change, which ones weren't tracked, and what each one means. Free, and nothing is uploaded.">
+<meta property="og:title" content="sneakyedit">
+<meta property="og:description" content="See what they changed in your contract and didn't mention. Nothing leaves your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aijacob.github.io/sneakyedit/">
+<meta property="og:image" content="https://aijacob.github.io/sneakyedit/social.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1280">
+<meta property="og:image:alt" content="They said nothing else changed. The contract you sent says 30 days, the one that came back says 60 days, and the edit is not marked.">
+<meta property="og:site_name" content="sneakyedit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="See what they changed and didn't mention">
+<meta name="twitter:description" content="Compares the contract you sent with the one that came back. Nothing leaves your device.">
+<meta name="twitter:image" content="https://aijacob.github.io/sneakyedit/social.png">
+<meta name="author" content="Athul Iyju Jacob">
+<meta name="theme-color" content="#2b2f83">
+<link rel="canonical" href="https://aijacob.github.io/sneakyedit/">
+<link rel="icon" href="<!--ICON-->">
+<!--STYLE-->
+<!--FAQ-->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"sneakyedit","url":"https://aijacob.github.io/sneakyedit/","description":"Compares two versions of a contract in Word, PDF or text and shows every edit, which edits were not marked as tracked changes, and what each one means in plain words. Files stay on your device.","applicationCategory":"BusinessApplication","operatingSystem":"Any, in a web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/license/mit","image":"https://aijacob.github.io/sneakyedit/social.png","codeRepository":"https://github.com/aijacob/sneakyedit","author":{"@type":"Person","name":"Athul Iyju Jacob","url":"https://athuliyjujacob.com"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#start" aria-label="sneakyedit, back to start"><!--LOGO--></a>
+  <nav>
+    <a href="#game">Play the game</a>
+    <a href="#catches">What it catches</a>
+    <a href="#faq">Questions</a>
+    <a href="https://github.com/aijacob/sneakyedit">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section id="start" class="start">
+    <div class="pitch">
+      <h1>They said nothing else changed.</h1>
+      <p class="lead">Add the contract you sent and the one that came back. You get every edit, which ones they didn’t mark, and what each one does.</p>
+    </div>
+    <div class="sheets">
+      <div class="sheet white" id="slot-a">
+        <h2>What you sent</h2>
+        <p class="file" id="name-a">Word, PDF or text</p>
+        <input type="file" id="pick-a" class="sr" accept=".docx,.docm,.dotx,.pdf,.odt,.txt,.md">
+        <label for="pick-a" class="button ink">Choose file</label>
+        <p class="error" id="error-a" role="alert" hidden></p>
+      </div>
+      <div class="sheet pink" id="slot-b">
+        <h2>What came back</h2>
+        <p class="file" id="name-b">Word, PDF or text</p>
+        <input type="file" id="pick-b" class="sr" accept=".docx,.docm,.dotx,.pdf,.odt,.txt,.md">
+        <label for="pick-b" class="button ink">Choose file</label>
+        <p class="error" id="error-b" role="alert" hidden></p>
+      </div>
+    </div>
+    <p class="under">Both files stay on this device. Nothing is uploaded, and it works with your internet off.</p>
+    <p class="under">No contract at hand? Try <button type="button" class="link" data-sample="website">a website contract</button> or <button type="button" class="link" data-sample="lease">an office lease</button>.</p>
+  </section>
+
+  <section id="result" class="result" tabindex="-1" hidden aria-live="polite"></section>
+
+  <section id="game" class="game">
+    <h2>Could you have caught them?</h2>
+    <p class="intro">Five things are different on the pink copy. Tap them.</p>
+    <div class="table" id="sheets"></div>
+    <div class="score"><p id="score" role="status"></p><button type="button" class="button outline" id="give-up">Show me</button><button type="button" class="button outline" id="copy-score" hidden>Copy my result</button></div>
+  </section>
+
+  <section id="catches" class="catches">
+    <h2>What it catches</h2>
+    <dl>
+      <div><dt>Edits nobody marked</dt><dd>Word can show tracked changes next to edits made with tracking switched off. sneakyedit compares the words themselves, so it can tell you which is which.</dd></div>
+      <div><dt>Numbers and dates</dt><dd>Payment times, limits, percentages and deadlines, with how much they moved. Also “thirty (60) days”, where the word and the figure disagree.</dd></div>
+      <div><dt>Small words with a big effect</dt><dd>A lost “not”, “shall” turned into “may”, “and” into “or”, “either party” into one side only.</dd></div>
+      <div><dt>Bank details</dt><dd>A changed account number, IBAN or email address, which is how invoice fraud works.</dd></div>
+      <div><dt>Moved clauses</dt><dd>A clause that was moved and edited at once, and “see clause 7.2” when 7.2 is now a different clause.</dd></div>
+      <div><dt>Things you can’t see</dt><dd>Hidden or white text meant for AI tools, and words spelled with lookalike letters from another alphabet.</dd></div>
+    </dl>
+    <p class="limits">It compares words, not pictures or layout, and it can’t read a scan that has no text in it. It points out edits and explains the common ones. It isn’t a lawyer, so ask one when it matters.</p>
+  </section>
+  <section id="faq" class="catches faq">
+    <h2>Questions</h2>
+    <dl>
+      <div><dt>How do I compare two versions of a contract for free?</dt><dd>Open this page, add the version you sent and the version that came back, and read the list. It works with Word, PDF, OpenDocument, text and Markdown files. There is no account and no limit on how many you compare.</dd></div>
+      <div><dt>How can I tell if someone changed a contract without tracking it?</dt><dd>Compare the returned file with the one you sent, not with its own tracked changes. sneakyedit does that word by word, then labels each edit as marked or not marked. This works when the returned file is a Word or OpenDocument file.</dd></div>
+      <div><dt>Can I compare a Word document with a PDF?</dt><dd>Yes. You can mix formats, so the Word file you sent can be compared with the PDF that came back. A PDF can’t show which edits were tracked, so you see all of them. A scanned PDF needs text recognition first.</dd></div>
+      <div><dt>Is it safe for confidential contracts?</dt><dd>Your files are read inside your browser and never uploaded. The page’s own security rules block every network request, and you can save it and use it with your internet off.</dd></div>
+      <div><dt>How is this different from Compare in Microsoft Word?</dt><dd>Word’s Compare accepts any tracked changes first, then shows all the differences together. sneakyedit keeps them apart, so you can see which edits the other side didn’t mark. It also says in plain words what an edit does.</dd></div>
+      <div><dt>Does it use AI?</dt><dd>No. It compares the words and explains the common edits with fixed rules, so the same two files always give the same answer.</dd></div>
+      <div><dt>What can I compare besides contracts?</dt><dd>Anything made of text: leases, NDAs, job offers, quotes, terms of service, privacy policies and statements of work.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <p>Made by <a href="https://athuliyjujacob.com">Athul Iyju Jacob</a>. Free and open source under the <a href="https://github.com/aijacob/sneakyedit/blob/main/LICENSE">MIT licence</a>.</p>
+  <button type="button" class="link" id="save-page">Save this page to use offline</button>
+</footer>
+<!--SCRIPTS-->
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "name": "sneakyedit",
+  "version": "1.0.0",
+  "description": "Compare two versions of a contract (Word, PDF, text) and find the changes nobody marked. Explains each edit in plain words. Runs on your device.",
+  "type": "module",
+  "bin": {
+    "sneakyedit": "bin/sneakyedit.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./report": "./src/report.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/cli.test.js test/compare.test.js test/hostile.test.js test/samples.test.js test/word.test.js",
+    "build": "node scripts/build.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "keywords": [
+    "compare-contracts",
+    "contract-comparison",
+    "contract-review",
+    "document-comparison",
+    "compare-documents",
+    "compare-word-documents",
+    "compare-pdf",
+    "docx",
+    "docx-diff",
+    "pdf",
+    "pdf-diff",
+    "word",
+    "tracked-changes",
+    "redline",
+    "diff",
+    "legaltech",
+    "contract",
+    "nda",
+    "lease",
+    "freelance",
+    "privacy",
+    "offline",
+    "cli",
+    "agent-skill"
+  ],
+  "author": "Athul Iyju Jacob <aijacob@oldport.ae> (https://athuliyjujacob.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aijacob/sneakyedit.git"
+  },
+  "bugs": "https://github.com/aijacob/sneakyedit/issues",
+  "homepage": "https://aijacob.github.io/sneakyedit/",
+  "devDependencies": {
+    "esbuild": "^0.25.12"
+  }
+}
