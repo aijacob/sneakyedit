@@ -135,7 +135,7 @@ export function partiesIn(paras) {
   return found;
 }
 
-const IBAN = /\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?[A-Z0-9]{1,3})?\b/, EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/;
+const IBAN = /\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?[A-Z0-9]{1,3})?\b/, EMAIL = /[\w.+-]{1,64}@[\w-]{1,63}(?:\.[\w-]{1,63})+/;
 
 /** toks of one side of a sentence, each with .hit when it is part of the edit */
 const keys = (l) => l.map((t) => t.k.toLowerCase());
