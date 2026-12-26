@@ -9,7 +9,7 @@ export const paraFrom = (text, i, extra = {}) => {
 
 export function readText(src, markdown = false) {
   const paras = [];
-  if (markdown) src = src.replace(/<!--[\s\S]*?-->/g, '').replace(/<\/?[a-z][^>]*>/gi, '').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/^[-*_=]{3,}\s*$/gm, '');
+  if (markdown) src = src.replace(/<!--[\s\S]*?(?:-->|$)/g, '').replace(/<\/?[a-z][^<>]*>/gi, '').replace(/!?\[([^\]]{0,1000})\]\([^)]{0,2000}\)/g, '$1').replace(/^[-*_=]{3,}\s*$/gm, '');
   // A new paragraph starts at a blank line, a clause number, a bullet or a heading. Other line breaks are just wrapping.
   let cur = [], heading = false;
   const flush = () => { const t = cur.join(' '); if (t.trim()) { const p = paraFrom(t, paras.length, { heading }); if (p.toks.length) paras.push(p); } cur = []; heading = false; };

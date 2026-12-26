@@ -1,5 +1,5 @@
 // Turns the bytes of a text operator into letters and widths.
-import { fromLatin1, latin1 } from '../bytes.js';
+import { between, fromLatin1, latin1 } from '../bytes.js';
 import { Name, Stream, PStr } from './parse.js';
 
 const HELV = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
@@ -44,24 +44,25 @@ const hexText = (h) => {
 
 function parseCMap(src) {
   const map = new Map(), sizes = [], cid = [];
-  for (const m of src.matchAll(/begincodespacerange([\s\S]*?)endcodespacerange/g)) {
-    for (const r of m[1].matchAll(/<\s*([0-9a-f]+)\s*>\s*<\s*([0-9a-f]+)\s*>/gi)) sizes.push({ len: r[1].length >> 1, lo: hexCode(r[1]), hi: hexCode(r[2]) });
+  let letters = 0;
+  for (const part of between(src, 'begincodespacerange', 'endcodespacerange')) {
+    for (const r of part.matchAll(/<\s*([0-9a-f]+)\s*>\s*<\s*([0-9a-f]+)\s*>/gi)) sizes.push({ len: r[1].length >> 1, lo: hexCode(r[1]), hi: hexCode(r[2]) });
   }
-  for (const m of src.matchAll(/beginbfchar([\s\S]*?)endbfchar/g)) {
-    for (const r of m[1].matchAll(/<\s*([0-9a-f]+)\s*>\s*<\s*([0-9a-f\s]*)>/gi)) map.set(hexCode(r[1]), hexText(r[2].replace(/\s/g, '')));
+  for (const part of between(src, 'beginbfchar', 'endbfchar')) {
+    for (const r of part.matchAll(/<\s*([0-9a-f]+)\s*>\s*<([0-9a-f\s]*)>/gi)) map.set(hexCode(r[1]), hexText(r[2].replace(/\s/g, '')));
   }
-  for (const m of src.matchAll(/beginbfrange([\s\S]*?)endbfrange/g)) {
-    for (const r of m[1].matchAll(/<\s*([0-9a-f]+)\s*>\s*<\s*([0-9a-f]+)\s*>\s*(?:<\s*([0-9a-f\s]+)>|\[([^\]]*)\])/gi)) {
-      if (map.size > 2e5) break;
+  for (const part of between(src, 'beginbfrange', 'endbfrange')) {
+    for (const r of part.matchAll(/<\s*([0-9a-f]+)\s*>\s*<\s*([0-9a-f]+)\s*>\s*(?:<([0-9a-f\s]+)>|\[([^[\]]*)\])/gi)) {
       const lo = hexCode(r[1]), hi = Math.min(hexCode(r[2]), lo + 65535);
+      if ((letters += Math.max(1, hi - lo + 1)) > 1e6) break; // a real font has far fewer, however often it repeats itself
       if (r[3] !== undefined) {
         const base = hexText(r[3].replace(/\s/g, ''));
         for (let c = lo; c <= hi; c++) map.set(c, base.slice(0, -1) + String.fromCharCode(base.charCodeAt(base.length - 1) + c - lo));
-      } else [...r[4].matchAll(/<\s*([0-9a-f\s]*)>/gi)].forEach((x, i) => map.set(lo + i, hexText(x[1].replace(/\s/g, ''))));
+      } else [...r[4].matchAll(/<([0-9a-f\s]*)>/gi)].forEach((x, i) => map.set(lo + i, hexText(x[1].replace(/\s/g, ''))));
     }
   }
-  for (const m of src.matchAll(/begincidrange([\s\S]*?)endcidrange/g)) {
-    for (const r of m[1].matchAll(/<\s*([0-9a-f]+)\s*>\s*<\s*([0-9a-f]+)\s*>\s*(\d+)/gi)) cid.push([hexCode(r[1]), hexCode(r[2]), +r[3]]);
+  for (const part of between(src, 'begincidrange', 'endcidrange')) {
+    for (const r of part.matchAll(/<\s*([0-9a-f]+)\s*>\s*<\s*([0-9a-f]+)\s*>\s*(\d+)/gi)) cid.push([hexCode(r[1]), hexCode(r[2]), +r[3]]);
   }
   return { map, sizes, cid };
 }
@@ -103,19 +104,22 @@ export class Font {
   composite(doc, dict) {
     const df = doc.dict(doc.array(dict.get('DescendantFonts'))?.[0]) ?? new Map();
     const dw = doc.num(df.get('DW'), 1000), widths = new Map(), W = doc.array(df.get('W')) ?? [];
+    let filled = 0;
     for (let i = 0; i < W.length;) {
       const a = doc.num(W[i]) & 0xffff, b = doc.resolve(W[i + 1]);
       if (Array.isArray(b)) { b.forEach((x, k) => widths.set(a + k, doc.num(x))); i += 2; }
-      else { const v = doc.num(W[i + 2]), end = Math.min(typeof b === 'number' ? b : a, 0xffff); if (widths.size < 2e5) for (let c = a; c <= end; c++) widths.set(c, v); i += 3; }
+      else { const v = doc.num(W[i + 2]), end = Math.min(typeof b === 'number' ? b : a, 0xffff); if ((filled += Math.max(0, end - a)) < 1e6) for (let c = a; c <= end; c++) widths.set(c, v); i += 3; }
     }
     const enc = doc.resolve(dict.get('Encoding'));
     const cm = enc instanceof Stream ? parseCMap(latin1(doc.streamData(enc).data)) : null;
-    this.sizes = cm?.sizes.length ? cm.sizes : null;
+    this.sizes = cm?.sizes.length ? cm.sizes.slice(0, 100) : null;
     this.unicodeCodes = enc instanceof Name && /UCS2|UTF16/.test(enc.name);
-    const cid = cm?.cid ?? [];
+    const cid = (cm?.cid ?? []).sort((p, q) => p[0] - q[0]);
     this.width = (c) => {
       let id = c;
-      for (const [lo, hi, to] of cid) if (c >= lo && c <= hi) { id = to + c - lo; break; }
+      let a = 0, b = cid.length;
+      while (a < b) { const k = (a + b) >> 1; if (cid[k][0] <= c) a = k + 1; else b = k; }
+      if (a && c <= cid[a - 1][1]) id = cid[a - 1][2] + c - cid[a - 1][0];
       return widths.get(id) ?? dw;
     };
   }
