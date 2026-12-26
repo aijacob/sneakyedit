@@ -1,6 +1,6 @@
 {
   "name": "sneakyedit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Compare two versions of a contract (Word, PDF, text) and find the changes nobody marked. Explains each edit in plain words. Runs on your device.",
   "type": "module",
   "bin": {
