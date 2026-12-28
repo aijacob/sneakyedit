@@ -209,7 +209,7 @@ export function readDocx(bytes) {
   const core = pkg.text(pkg.rels('').find((r) => r.type === 'core-properties')?.path ?? 'docProps/core.xml');
   return {
     kind: 'docx', paras, media, tracked, authors: [...authors],
-    tracking: !!settings && /<(?:\w+:)?trackRevisions(?![^>]*val="(?:0|false|off)")[^>]*\/?>/.test(pkg.text(settings)),
+    tracking: !!settings && /<(?:\w+:)?trackRevisions(?![^<>]*val="(?:0|false|off)")[^<>]*>/.test(pkg.text(settings)),
     savedBy: tagText(core, 'lastModifiedBy'), savedOn: tagText(core, 'modified'),
   };
 }

@@ -166,6 +166,7 @@ export class Doc {
     this.objStm = new Map();
     this.trailer = null;
     this.rebuilt = false;
+    this.read = 0;
     try {
       this.loadChain();
       if (!isDict(this.resolve(this.root()?.get('Pages')))) throw new Error('no pages');
@@ -258,7 +259,8 @@ export class Doc {
       if (list) list.nums.forEach((n, idx) => { if (!this.xref.has(n)) this.xref.set(n, { stm: num, idx }); });
     }
     for (let i = indexOf(b, 'trailer'); i >= 0; i = indexOf(b, 'trailer', i + 7)) {
-      const t = new Lexer(b, i + 7).obj();
+      const lx = new Lexer(b, i + 7), t = lx.obj();
+      this.took(lx.p - i);
       if (isDict(t) && t.has('Root')) trailer = trailer && !trailer.has('XRefStm') && trailer.has('Encrypt') && !t.has('Encrypt') ? new Map([...trailer, ...t]) : t;
     }
     if (!trailer || !isDict(this.resolve(trailer.get('Root')))) {
@@ -271,7 +273,10 @@ export class Doc {
     this.trailer = trailer;
   }
 
-  tryRead(pos) { try { return this.readObj(pos); } catch { return null; } }
+  tryRead(pos) { try { return this.readObj(pos); } catch (e) { if (e instanceof TooBig) throw e; return null; } }
+
+  /** An object that never ends is read up to the end of the file. Thousands of those would take for ever. */
+  took(n) { if ((this.read += n) > 1e7 + 10 * this.b.length) throw new TooBig('This PDF has too many unfinished parts'); }
 
   readObj(pos, want) {
     const lx = new Lexer(this.b, pos), num = lx.obj();
@@ -280,6 +285,7 @@ export class Doc {
     if (!(kw instanceof Op) || !kw.op.startsWith('obj') || (want !== undefined && num !== want)) throw new Error('bad object');
     if (kw.op.length > 3) lx.p -= kw.op.length - 3;
     const v = lx.obj();
+    this.took(lx.p - pos);
     if (!isDict(v)) return v instanceof Op || v === EOF ? null : v;
     lx.ws();
     if (!startsWith(this.b, 'stream', lx.p)) return v;
@@ -291,6 +297,7 @@ export class Doc {
     let e = typeof len === 'number' ? s + len : -1;
     if (e < s || e > this.b.length || indexOf(this.b, 'endstream', e, Math.min(this.b.length, e + 24)) < 0) {
       e = indexOf(this.b, 'endstream', s);
+      this.took((e < 0 ? this.b.length : e) - s);
       if (e < 0) e = this.b.length;
       else if (this.b[e - 1] === 10) e -= this.b[e - 2] === 13 ? 2 : 1;
       else if (this.b[e - 1] === 13) e--;

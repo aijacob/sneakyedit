@@ -74,3 +74,15 @@ export const snippet = (s, max = 160) => {
   const t = String(s).replace(/[\u0000-\u001f\u007f\u00a0\s]+/g, ' ').trim();
   return t.length > max ? t.slice(0, max - 1).trimEnd() + '\u2026' : t;
 };
+
+/** Every piece of text between two marks. Reads the text once, also when the second mark is missing. */
+export const between = (src, open, close) => {
+  const out = [];
+  for (let i = src.indexOf(open); i >= 0;) {
+    const a = i + open.length, e = src.indexOf(close, a);
+    if (e < 0) break;
+    out.push(src.slice(a, e));
+    i = src.indexOf(open, e + close.length);
+  }
+  return out;
+};
