@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/aijacob/sneakyedit/actions/workflows/ci.yml"><img src="https://github.com/aijacob/sneakyedit/actions/workflows/ci.yml/badge.svg?branch=main" alt="Test status"></a>
   <a href="https://www.npmjs.com/package/sneakyedit"><img src="https://img.shields.io/npm/v/sneakyedit?color=2b2f83" alt="npm version"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2b2f83" alt="MIT licence"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-2b2f83" alt="Apache 2.0 licence"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/runtime_dependencies-0-2b2f83" alt="No runtime dependencies"></a>
   <a href="https://github.com/aijacob/sneakyedit/stargazers"><img src="https://img.shields.io/github/stars/aijacob/sneakyedit?color=2b2f83" alt="GitHub stars"></a>
 </p>
@@ -174,4 +174,10 @@ npm ci && npm run build       # rebuilds docs/index.html
 
 ## Licence
 
-[MIT](LICENSE), by [Athul Iyju Jacob](https://athuliyjujacob.com). The PDF and Word readers come from [spillcheck](https://github.com/aijacob/spillcheck), which finds hidden data in files before you send them. Archivo and Courier Prime are under the [SIL Open Font License](web/fonts).
+[Apache 2.0](LICENSE), by [Athul Iyju Jacob](https://athuliyjujacob.com). The PDF and Word readers come from [spillcheck](https://github.com/aijacob/spillcheck), which finds hidden data in files before you send them. Archivo and Courier Prime are under the [SIL Open Font License](web/fonts).
+
+**Using sneakyedit in your own project?** If you share it or something built on it, keep the [NOTICE](https://github.com/aijacob/sneakyedit/blob/main/NOTICE) file with it, as the licence asks. A visible credit is optional and always welcome:
+
+```md
+[![Made with sneakyedit](https://img.shields.io/badge/made_with-sneakyedit-2b2f83)](https://github.com/aijacob/sneakyedit)
+```
