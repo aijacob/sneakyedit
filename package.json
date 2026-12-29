@@ -15,7 +15,8 @@
     "bin",
     "skills",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "NOTICE"
   ],
   "scripts": {
     "test": "node --test test/cli.test.js test/compare.test.js test/hostile.test.js test/samples.test.js test/word.test.js",
@@ -51,7 +52,7 @@
     "agent-skill"
   ],
   "author": "Athul Iyju Jacob <aijacob@oldport.ae> (https://athuliyjujacob.com)",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/aijacob/sneakyedit.git"

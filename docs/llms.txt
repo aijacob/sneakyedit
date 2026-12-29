@@ -3,7 +3,7 @@
 > A free, open source tool that compares two versions of a contract and finds the changes nobody marked. It reads Word, PDF, OpenDocument, text and Markdown files, tells tracked edits from untracked ones, and explains each edit in plain words. Files stay on the user's device.
 
 - [Web app](https://aijacob.github.io/sneakyedit/): add two files and read the list. Works offline.
-- [Source code and documentation](https://github.com/aijacob/sneakyedit): command line, JavaScript library and agent skill. MIT licence.
+- [Source code and documentation](https://github.com/aijacob/sneakyedit): command line, JavaScript library and agent skill. Apache 2.0 licence.
 
 ## Questions
 
